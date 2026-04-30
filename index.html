@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAW Patrol: Grammar Quest! — Spotlight 4</title>
+<style>
+  @import url('https://fontsource.com/nunito/400.css');
+  @import url('https://fontsource.com/nunito/600.css');
+  @import url('https://fontsource.com/nunito/700.css');
+  @import url('https://fontsource.com/nunito/800.css');
+
+  :root {
+    --primary: #dc2626;
+    --primary-dark: #b91c1c;
+    --accent: #eab308;
+    --accent-light: #facc15;
+    --success: #22c55e;
+    --success-dark: #16a34a;
+    --warning: #f97316;
+    --warning-dark: #ea580c;
+    --error: #ef4444;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --text: #1e1b4b;
+    --text-light: #6b7280;
+    --shadow: 0 8px 32px rgba(220,38,38,0.2);
+    --shadow-sm: 0 4px 16px rgba(0,0,0,0.1);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 18px;
+  }
+
+  .global-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  .global-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: linear-gradient(135deg,
+      rgba(37,99,235,0.5) 0%,
+      rgba(220,38,38,0.4) 50%,
+      rgba(234,179,8,0.3) 100%
+    );
+    z-index: -1;
+  }
+
+  .floating-decorations {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .float-item {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.10;
+    animation: floatAround 22s infinite linear;
+  }
+
+  @keyframes floatAround {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.10; }
+    90% { opacity: 0.10; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  .screen {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+  }
+
+  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  #startScreen { padding: 0; overflow: hidden; }
+
+  .start-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .start-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg,
+      rgba(37,99,235,0.25) 0%,
+      rgba(220,38,38,0.35) 50%,
+      rgba(20,20,60,0.80) 100%
+    );
+    z-index: 1;
+  }
+
+  .start-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 700px;
+  }
+
+  .start-mascot {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 5px solid #facc15;
+    box-shadow: 0 8px 32px rgba(234,179,8,0.4);
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+    background: transparent;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .start-title {
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    font-weight: 800;
+    color: #facc15;
+    text-shadow: 0 0 20px rgba(250,204,21,0.5), 0 4px 16px rgba(0,0,0,0.5);
+    margin-bottom: 8px;
+    line-height: 1.15;
+  }
+
+  .start-title .pup-name {
+    color: var(--accent-light);
+    text-shadow: 0 0 20px rgba(250,204,21,0.6);
+  }
+
+  .start-subtitle {
+    font-size: clamp(0.95rem, 3vw, 1.2rem);
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 22px;
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .start-rubble-speech {
+    background: rgba(255,255,255,0.95);
+    padding: 10px 24px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: var(--blue);
+    font-size: 1.1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    animation: fadeInUp 1s ease 0.5s both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    border-radius: 60px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 8px 32px rgba(220,38,38,0.4);
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    animation: fadeInUp 1s ease 0.8s both;
+  }
+
+  .start-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 40px rgba(220,38,38,0.5); }
+  .start-btn:active { transform: translateY(0) scale(0.98); }
+
+  .start-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 1s ease 1.2s both;
+  }
+
+  .grammar-bubble {
+    background: rgba(255,255,255,0.9);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .grammar-bubble.green { color: #22c55e; }
+  .grammar-bubble.blue { color: #2563eb; }
+  .grammar-bubble.red { color: #dc2626; }
+
+  #mapScreen { padding: 20px; justify-content: flex-start; }
+
+  .map-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 750px;
+  }
+
+  .map-header { text-align: center; margin-bottom: 12px; width: 100%; }
+
+  .map-title {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    color: #facc15;
+    text-shadow: 0 0 10px rgba(250,204,21,0.4);
+    margin-bottom: 4px;
+  }
+
+  .map-subtitle { color: rgba(255,255,255,0.8); font-size: 1rem; }
+
+  .map-illustration {
+    width: 100%;
+    max-width: 600px;
+    border-radius: var(--radius);
+    margin: 8px auto 12px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.3);
+    border: 4px solid rgba(250,204,21,0.5);
+    display: block;
+    height: auto;
+    max-height: 280px;
+    object-fit: contain;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .progress-bar-container {
+    width: 100%;
+    max-width: 500px;
+    height: 16px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    margin: 10px auto;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+    border: 2px solid rgba(250,204,21,0.3);
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success), var(--accent));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .progress-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 10px 0 20px;
+  }
+
+  .module-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: var(--radius-sm);
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .module-card.locked { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  .module-card.completed { border-color: var(--success); }
+  .module-card.current { border-color: var(--primary); animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(220,38,38,0); }
+  }
+
+  .module-icon { font-size: 2rem; margin-bottom: 6px; }
+  .module-name { font-size: 0.8rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .module-badge { position: absolute; top: 6px; right: 6px; font-size: 1rem; }
+  .module-topic { font-size: 0.65rem; color: var(--text-light); margin-top: 4px; font-weight: 600; }
+
+  #gameScreen { padding: 12px; justify-content: flex-start; }
+
+  .game-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .game-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.9);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .back-btn:hover { background: var(--primary); color: white; }
+
+  .score-display { display: flex; gap: 12px; align-items: center; }
+
+  .score-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.9);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .game-area { width: 100%; }
+
+  .module-game-header { text-align: center; margin-bottom: 10px; }
+
+  .module-game-header h3 {
+    font-size: 1.1rem;
+    color: #facc15;
+    font-weight: 800;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .module-game-header .topic-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+
+  .mascot-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mascot-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 3px solid var(--accent);
+    flex-shrink: 0;
+    background: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .speech-bubble {
+    background: rgba(255,255,255,0.95);
+    padding: 12px 18px;
+    border-radius: 18px;
+    border-top-left-radius: 4px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    max-width: calc(100% - 80px);
+  }
+
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 14px;
+    border: 6px solid transparent;
+    border-right-color: rgba(255,255,255,0.95);
+  }
+
+  .speech-text {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .speech-translation {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-top: 3px;
+  }
+
+  .question-card {
+    background: #fef3c7;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 15px;
+    overflow: hidden;
+    border: 3px solid var(--accent);
+  }
+
+  .question-card-body {
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .question-type {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 14px;
+  }
+
+  .type-quiz { background: var(--blue); }
+  .type-fix { background: var(--primary); }
+  .type-sort { background: var(--success); }
+  .type-build { background: var(--warning); color: var(--text); }
+  .type-can { background: #8b5cf6; }
+  .type-there { background: #f97316; }
+
+  .question-text {
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .question-text .blank {
+    display: inline-block;
+    min-width: 70px;
+    border-bottom: 3px solid var(--primary);
+    margin: 0 4px;
+    color: var(--primary);
+  }
+
+  .question-hint {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .option-btn {
+    background: rgba(255,255,255,0.85);
+    border: 3px solid #d4a030;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+
+  .option-btn:hover { border-color: var(--blue); background: rgba(37,99,235,0.08); transform: scale(1.03); }
+  .option-btn.correct { border-color: var(--success); background: rgba(34,197,94,0.15); color: var(--success-dark); }
+  .option-btn.wrong { border-color: var(--error); background: rgba(239,68,68,0.1); color: var(--error); }
+  .option-btn.disabled { pointer-events: none; opacity: 0.6; }
+
+  .sort-area { display: flex; flex-direction: column; gap: 14px; }
+
+  .sort-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .sort-category {
+    background: rgba(255,255,255,0.5);
+    border: 3px dashed #d4a030;
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    min-height: 100px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .sort-category.drag-over { border-color: var(--blue); background: rgba(37,99,235,0.08); }
+  .sort-category-label { font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; }
+
+  .sort-items-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .sort-item {
+    background: rgba(255,255,255,0.85);
+    border: 2px solid var(--blue);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.2s;
+    font-size: 1rem;
+  }
+
+  .sort-item:hover { transform: scale(1.05); box-shadow: var(--shadow-sm); }
+  .sort-item.placed { opacity: 0.35; pointer-events: none; }
+
+  .sort-category .placed-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .placed-tag {
+    background: var(--blue);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .placed-tag.wrong-tag { background: var(--error); }
+
+  .build-area {
+    min-height: 65px;
+    background: rgba(255,255,255,0.5);
+    border: 3px dashed #d4a030;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .build-area-label { color: #b8860b; font-style: italic; }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .word-chip {
+    background: rgba(255,255,255,0.85);
+    border: 2px solid var(--blue);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .word-chip:hover { background: rgba(37,99,235,0.1); transform: scale(1.05); }
+  .word-chip.used { opacity: 0.3; pointer-events: none; }
+
+  .build-sentence .word-chip {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue-dark);
+  }
+
+  .build-sentence .word-chip:hover {
+    background: var(--error);
+    border-color: var(--error);
+    opacity: 1;
+  }
+
+  .sentence-structure-hint {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+
+  .structure-tag {
+    display: inline-block;
+    background: rgba(37,99,235,0.1);
+    color: var(--blue);
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin: 0 3px;
+    font-weight: 700;
+  }
+
+  .can-image { font-size: 4rem; margin-bottom: 10px; }
+
+  .feedback {
+    text-align: center;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin-top: 14px;
+    font-weight: 700;
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback.show { display: block; }
+  .feedback.success { background: rgba(34,197,94,0.15); color: var(--success-dark); border: 2px solid var(--success); }
+  .feedback.error { background: rgba(239,68,68,0.1); color: var(--error); border: 2px solid var(--error); }
+
+  .feedback .rule-card {
+    background: rgba(255,255,255,0.8);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    border-left: 4px solid var(--blue);
+    text-align: left;
+  }
+
+  .next-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    margin-top: 14px;
+    transition: all 0.3s;
+    display: none;
+  }
+
+  .next-btn.show { display: inline-block; }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(220,38,38,0.3); }
+
+  .check-btn {
+    background: linear-gradient(135deg, var(--success), var(--success-dark));
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    margin-top: 14px;
+    transition: all 0.3s;
+  }
+
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(34,197,94,0.3); }
+
+  #finalScreen { padding: 30px 20px; overflow: hidden; }
+
+  .final-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .final-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg,
+      rgba(37,99,235,0.75) 0%,
+      rgba(220,38,38,0.8) 100%
+    );
+    z-index: 1;
+  }
+
+  .final-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .certificate {
+    background: rgba(255,255,255,0.95);
+    border-radius: var(--radius);
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .certificate::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--primary), var(--accent), var(--success), var(--blue));
+  }
+
+  .cert-trophy-img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: var(--radius-sm);
+    margin: 10px auto 15px;
+    display: block;
+    height: auto;
+    max-height: 180px;
+    object-fit: contain;
+    background: transparent;
+  }
+
+  .cert-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .cert-subtitle { color: var(--text-light); font-size: 0.95rem; margin-bottom: 12px; }
+  .cert-score { font-size: 2.8rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
+  .cert-stars { font-size: 2.2rem; margin: 8px 0; }
+  .cert-message { font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+
+  .cert-name { margin: 12px 0; }
+  .cert-name label { display: block; font-size: 0.88rem; color: var(--text-light); margin-bottom: 5px; }
+
+  .cert-name input {
+    border: 2px solid #d0d0e0;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+    width: 250px;
+    max-width: 100%;
+    font-weight: 600;
+    background: rgba(255,255,255,0.7);
+  }
+
+  .cert-name input:focus { outline: none; border-color: var(--primary); }
+
+  .final-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+
+  .final-btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    border: none;
+    transition: all 0.3s;
+  }
+
+  .final-btn.primary { background: var(--primary); color: white; }
+  .final-btn.secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+  .final-btn:hover { transform: translateY(-2px); }
+
+  .result-mascot {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 3px solid var(--accent);
+    background: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .star-earned {
+    display: inline-block;
+    animation: starPop 0.5s ease;
+  }
+
+  @keyframes starPop {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    60% { transform: scale(1.3) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confettiFall 3s linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .modules-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .module-card { padding: 14px 8px; }
+    .module-icon { font-size: 1.5rem; }
+    .module-name { font-size: 0.7rem; }
+    .question-card-body { padding: 18px 14px; }
+    .options-grid { grid-template-columns: 1fr 1fr; }
+    .sort-categories { grid-template-columns: 1fr; }
+    .mascot-img { width: 50px; height: 50px; }
+    .start-mascot { width: 140px; height: 140px; }
+    .speech-bubble { max-width: calc(100% - 65px); }
+    .game-header { flex-direction: column; align-items: flex-start; }
+    .start-footer { flex-wrap: wrap; justify-content: center; }
+    .map-illustration { max-height: 200px; }
+    .mascot-area { gap: 8px; }
+    .speech-bubble { padding: 10px 12px; }
+  }
+
+  .shake { animation: shake 0.5s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+</style>
+</head>
+<body>
+
+<img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/1962687c1-919a-48af-8c99-911e80b06aa0.png" alt="Adventure Bay" class="global-bg">
+<div class="global-overlay"></div>
+
+<div class="floating-decorations" id="floatingDecorations"></div>
+
+<!-- START SCREEN -->
+<div class="screen active" id="startScreen">
+  <img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/1962687c1-919a-48af-8c99-911e80b06aa0.png" alt="Adventure Bay" class="start-bg">
+  <div class="start-overlay"></div>
+  <div class="start-content">
+    <img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/18fb95042-5efc-4cc4-9c2c-ccb78f557a6a.png" alt="Rubble" class="start-mascot">
+    <div class="start-rubble-speech">Rubble on the double! 🐾 Let's build our grammar skills!</div>
+    <h1 class="start-title"><span class="pup-name">PAW Patrol</span><br>Grammar Quest!</h1>
+    <p class="start-subtitle">Spotlight 4 — Помоги щенкам спасти грамматику!</p>
+    <button class="start-btn" onclick="startGame()">Start Rescue!</button>
+    <div class="start-footer">
+      <span class="grammar-bubble green">can</span>
+      <span class="grammar-bubble blue">have got</span>
+      <span class="grammar-bubble red">is/are</span>
+      <span class="grammar-bubble">like</span>
+      <span class="grammar-bubble">in/on</span>
+      <span class="grammar-bubble">some</span>
+      <span class="grammar-bubble">this</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAP SCREEN -->
+<div class="screen" id="mapScreen">
+  <div class="map-content">
+    <div class="map-header">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;">
+        <img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/18fb95042-5efc-4cc4-9c2c-ccb78f557a6a.png" alt="Rubble" style="width:38px;height:38px;border-radius:50%;border:2px solid var(--accent);object-fit:contain;background:transparent;">
+        <h2 class="map-title">Карта приключений PAW Patrol</h2>
+      </div>
+      <p class="map-subtitle">Пройди все модули и помоги щенкам!</p>
+    </div>
+    <img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/1054fc095-a70b-4617-81bc-bbc1f1503a49.png" alt="Adventure Map" class="map-illustration">
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <p class="progress-text" id="progressText">0 / 10 модулей пройдено</p>
+    <div class="modules-grid" id="modulesGrid"></div>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="gameScreen">
+  <div class="game-content">
+    <div class="game-header">
+      <button class="back-btn" onclick="goToMap()">← Назад</button>
+      <div class="score-display">
+        <div class="score-item">⭐ <span id="gameScore">0</span></div>
+        <div class="score-item">📝 <span id="gameProgress">1/10</span></div>
+      </div>
+    </div>
+    <div class="game-area" id="gameArea"></div>
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen" id="finalScreen">
+  <img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/1962687c1-919a-48af-8c99-911e80b06aa0.png" alt="Background" class="final-bg">
+  <div class="final-overlay"></div>
+  <div class="final-content">
+    <div class="certificate">
+      <img src="https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/15ce1fed7-3ca9-42c6-a069-4ce7ab8c98fc.png" alt="Rubble Celebration" class="cert-trophy-img">
+      <h2 class="cert-title">🏆 PAW Patrol Grammar Hero!</h2>
+      <p class="cert-subtitle">Spotlight 4 — Grammar Quest</p>
+      <div class="cert-score" id="finalScore">0%</div>
+      <div class="cert-stars" id="finalStars"></div>
+      <p class="cert-message" id="finalMessage"></p>
+      <div class="cert-name">
+        <label>Твоё имя / Your name:</label>
+        <input type="text" id="certNameInput" placeholder="Введи своё имя" maxlength="30">
+      </div>
+      <div class="final-btns">
+        <button class="final-btn primary" onclick="playAgain()">🔄 Play Again!</button>
+        <button class="final-btn secondary" onclick="goToMap()">🗺️ К карте</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ============================================
+// AUDIO ENGINE
+// ============================================
+
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playCorrectSound() {
+  try {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.12);
+      gain.gain.setValueAtTime(0, now + i * 0.12);
+      gain.gain.linearRampToValueAtTime(0.25, now + i * 0.12 + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.5);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now + i * 0.12); osc.stop(now + i * 0.12 + 0.5);
+    });
+    const sparkle = ctx.createOscillator();
+    const sparkleGain = ctx.createGain();
+    sparkle.type = 'triangle';
+    sparkle.frequency.setValueAtTime(1568, now + 0.48);
+    sparkleGain.gain.setValueAtTime(0, now + 0.48);
+    sparkleGain.gain.linearRampToValueAtTime(0.15, now + 0.50);
+    sparkleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+    sparkle.connect(sparkleGain); sparkleGain.connect(ctx.destination);
+    sparkle.start(now + 0.48); sparkle.stop(now + 0.9);
+  } catch(e) {}
+}
+
+function playWrongSound() {
+  try {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const gain1 = ctx.createGain();
+    osc1.type = 'square'; osc1.frequency.setValueAtTime(220, now);
+    gain1.gain.setValueAtTime(0.12, now); gain1.gain.linearRampToValueAtTime(0, now + 0.25);
+    osc1.connect(gain1); gain1.connect(ctx.destination);
+    osc1.start(now); osc1.stop(now + 0.25);
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'square'; osc2.frequency.setValueAtTime(175, now + 0.2);
+    gain2.gain.setValueAtTime(0, now + 0.2); gain2.gain.linearRampToValueAtTime(0.12, now + 0.22);
+    gain2.gain.linearRampToValueAtTime(0, now + 0.45);
+    osc2.connect(gain2); gain2.connect(ctx.destination);
+    osc2.start(now + 0.2); osc2.stop(now + 0.45);
+  } catch(e) {}
+}
+
+function playFanfareSound() {
+  try {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const melody = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 783.99, 1046.50];
+    const durations = [0.15, 0.15, 0.15, 0.3, 0.15, 0.15, 0.15, 0.6];
+    let time = now;
+    melody.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0, time); gain.gain.linearRampToValueAtTime(0.2, time + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + durations[i]);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(time); osc.stop(time + durations[i] + 0.05);
+      time += durations[i];
+    });
+  } catch(e) {}
+}
+
+// ============================================
+// GRAMMAR DATA
+// ============================================
+
+const grammarRules = {
+  presentSimple: { rule: "Present Simple — I/you/we/they + V, he/she/it + V+s/es", formula: "S + V | He/She/It + V+s" },
+  presentContinuous: { rule: "Present Continuous — am/is/are + V-ing (сейчас)", formula: "S + am/is/are + V-ing" },
+  canCant: { rule: "can — может, can't — не может", formula: "S + can/can't + V" },
+  haveGot: { rule: "have got / has got — у меня есть", formula: "I/You/We/They + have got | He/She/It + has got" },
+  prepositions: { rule: "in — в, on — на, under — под, next to — рядом", formula: "in / on / under / next to / behind" },
+  thereIsAre: { rule: "There is — один, There are — много", formula: "There is + singular | There are + plural" },
+  imperatives: { rule: "Повелительное наклонение — V (без подлежащего)", formula: "Open the door! / Don't run!" },
+  likeVing: { rule: "like / don't like + V-ing — нравится/не нравится", formula: "S + like(s) + V-ing" },
+  someAny: { rule: "some — в +, any — в ? и –", formula: "some + nouns (+) | any + nouns (?/–)" },
+  demonstratives: { rule: "this/that — единственное, these/those — множественное", formula: "this (близко) | that (далеко) | these | those" }
+};
+
+// ============================================
+// IMAGE URLS
+// ============================================
+
+const IMG = {
+  bg: "https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/1962687c1-919a-48af-8c99-911e80b06aa0.png",
+  rubble: "https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/18fb95042-5efc-4cc4-9c2c-ccb78f557a6a.png",
+  map: "https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/1054fc095-a70b-4617-81bc-bbc1f1503a49.png",
+  celebration: "https://image.qwenlm.ai/public_source/c67b7a0a-bc7d-474c-b04a-aae9c3fd7cfa/15ce1fed7-3ca9-42c6-a069-4ce7ab8c98fc.png"
+};
+
+// ============================================
+// MODULES DATA — SPOTLIGHT 4
+// ============================================
+
+const modules = [
+  { id: 0, name: "Module 1", icon: "", subtitle: "Family & Friends", topic: "have got / has got", color: "#dc2626" },
+  { id: 1, name: "Module 2", icon: "🏠", subtitle: "My Home", topic: "There is / There are", color: "#2563eb" },
+  { id: 2, name: "Module 3", icon: "🐕", subtitle: "Animal World", topic: "Can / Can't", color: "#eab308" },
+  { id: 3, name: "Module 4", icon: "📚", subtitle: "School Days", topic: "Present Simple", color: "#22c55e" },
+  { id: 4, name: "Module 5", icon: "🎮", subtitle: "Playtime", topic: "Present Continuous", color: "#8b5cf6" },
+  { id: 5, name: "Module 6", icon: "🍕", subtitle: "Food & Drinks", topic: "some / any", color: "#f97316" },
+  { id: 6, name: "Module 7", icon: "👕", subtitle: "Clothes", topic: "This / That / These / Those", color: "#ec4899" },
+  { id: 7, name: "Module 8", icon: "🎨", subtitle: "Hobbies", topic: "like + V-ing", color: "#06b6d4" },
+  { id: 8, name: "Module 9", icon: "📍", subtitle: "Places", topic: "Prepositions of place", color: "#84cc16" },
+  { id: 9, name: "Module 10", icon: "⭐", subtitle: "Final Rescue", topic: "Revision: All Topics", color: "#a855f7" }
+];
+
+// ============================================
+// QUESTIONS DATABASE (10 per module)
+// ============================================
+
+const questionsDB = {
+  // MODULE 0: have got / has got
+  mod0: [
+    { type: "quiz", q: "I ___ got a dog.", options: ["have", "has", "is", "are"], answer: 0, rule: grammarRules.haveGot, ruleText: "✅ I + have got" },
+    { type: "quiz", q: "She ___ got a cat.", options: ["have", "has", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ She + has got" },
+    { type: "quiz", q: "They ___ got two brothers.", options: ["has", "have", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ They + have got" },
+    { type: "quiz", q: "He ___ got a bike.", options: ["have", "has", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ He + has got" },
+    { type: "quiz", q: "We ___ got a big family.", options: ["has", "have", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ We + have got" },
+    { type: "quiz", q: "___ you got a sister?", options: ["Has", "Have", "Is", "Are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ Have you got...?" },
+    { type: "quiz", q: "My mum ___ got blue eyes.", options: ["have", "has", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ My mum (she) + has got" },
+    { type: "quiz", q: "The dog ___ got a long tail.", options: ["have", "has", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ The dog (it) + has got" },
+    { type: "quiz", q: "You ___ got a nice bag.", options: ["has", "have", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ You + have got" },
+    { type: "quiz", q: "My friends ___ got new phones.", options: ["has", "have", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ My friends (they) + have got" }
+  ],
+
+  // MODULE 1: There is / There are
+  mod1: [
+    { type: "there", q: "___ a bed in my room.", options: ["There is", "There are"], answer: 0, visual: "🛏️", rule: grammarRules.thereIsAre, ruleText: "✅ There is — один предмет" },
+    { type: "there", q: "___ three chairs in the kitchen.", options: ["There is", "There are"], answer: 1, visual: "🪑🪑🪑", rule: grammarRules.thereIsAre, ruleText: "✅ There are — три стула" },
+    { type: "there", q: "___ a table in the living room.", options: ["There is", "There are"], answer: 0, visual: "🪑", rule: grammarRules.thereIsAre, ruleText: "✅ There is — один стол" },
+    { type: "there", q: "___ two windows in the bedroom.", options: ["There is", "There are"], answer: 1, visual: "🪟", rule: grammarRules.thereIsAre, ruleText: "✅ There are — два окна" },
+    { type: "there", q: "___ a TV in the living room.", options: ["There is", "There are"], answer: 0, visual: "📺", rule: grammarRules.thereIsAre, ruleText: "✅ There is — один телевизор" },
+    { type: "there", q: "___ four books on the shelf.", options: ["There is", "There are"], answer: 1, visual: "📚📚", rule: grammarRules.thereIsAre, ruleText: "✅ There are — четыре книги" },
+    { type: "there", q: "___ a cat on the sofa.", options: ["There is", "There are"], answer: 0, visual: "🐱", rule: grammarRules.thereIsAre, ruleText: "✅ There is — один кот" },
+    { type: "there", q: "___ five pencils in the box.", options: ["There is", "There are"], answer: 1, visual: "✏️️✏️✏️✏️", rule: grammarRules.thereIsAre, ruleText: "✅ There are — пять карандашей" },
+    { type: "there", q: "___ a lamp on the desk.", options: ["There is", "There are"], answer: 0, visual: "💡", rule: grammarRules.thereIsAre, ruleText: "✅ There is — одна лампа" },
+    { type: "there", q: "___ six apples in the basket.", options: ["There is", "There are"], answer: 1, visual: "🍎🍎🍎🍎", rule: grammarRules.thereIsAre, ruleText: "✅ There are — шесть яблок" }
+  ],
+
+  // MODULE 2: Can / Can't
+  mod2: [
+    { type: "can", q: "A bird ___ fly.", emoji: "🐦", options: ["can", "can't"], answer: 0, rule: grammarRules.canCant, ruleText: "✅ Птицы умеют летать!" },
+    { type: "can", q: "A fish ___ fly.", emoji: "🐠", options: ["can", "can't"], answer: 1, rule: grammarRules.canCant, ruleText: "✅ Рыбы не умеют летать!" },
+    { type: "can", q: "Dogs ___ run fast.", emoji: "🐕", options: ["can", "can't"], answer: 0, rule: grammarRules.canCant, ruleText: "✅ Собаки умеют быстро бегать!" },
+    { type: "can", q: "A cat ___ swim well.", emoji: "🐈", options: ["can", "can't"], answer: 1, rule: grammarRules.canCant, ruleText: "✅ Кошки не умеют хорошо плавать!" },
+    { type: "can", q: "I ___ read books.", emoji: "📖", options: ["can", "can't"], answer: 0, rule: grammarRules.canCant, ruleText: "✅ Я умею читать книги!" },
+    { type: "can", q: "A snake ___ walk.", emoji: "🐍", options: ["can", "can't"], answer: 1, rule: grammarRules.canCant, ruleText: "✅ Змеи не ходят, они ползают!" },
+    { type: "can", q: "Elephants ___ swim.", emoji: "🐘", options: ["can", "can't"], answer: 0, rule: grammarRules.canCant, ruleText: "✅ Слоны умеют плавать!" },
+    { type: "can", q: "A penguin ___ fly.", emoji: "🐧", options: ["can", "can't"], answer: 1, rule: grammarRules.canCant, ruleText: "✅ Пингвины не умеют летать!" },
+    { type: "can", q: "Children ___ play football.", emoji: "⚽", options: ["can", "can't"], answer: 0, rule: grammarRules.canCant, ruleText: "✅ Дети умеют играть в футбол!" },
+    { type: "can", q: "A turtle ___ run fast.", emoji: "🐢", options: ["can", "can't"], answer: 1, rule: grammarRules.canCant, ruleText: "✅ Черепахи не умеют быстро бегать!" }
+  ],
+
+  // MODULE 3: Present Simple
+  mod3: [
+    { type: "quiz", q: "I ___ to school every day.", options: ["go", "goes", "going", "goes"], answer: 0, rule: grammarRules.presentSimple, ruleText: "✅ I + go (без 's')" },
+    { type: "quiz", q: "She ___ to music after school.", options: ["listen", "listens", "listening", "listened"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ She + listens (he/she/it + s)" },
+    { type: "quiz", q: "They ___ football on Sundays.", options: ["plays", "play", "playing", "played"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ They + play (без 's')" },
+    { type: "quiz", q: "He ___ breakfast at 7 o'clock.", options: ["have", "has", "having", "had"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ He + has (неправильный!)" },
+    { type: "quiz", q: "We ___ English on Mondays.", options: ["studies", "study", "studying", "studied"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ We + study (без 's')" },
+    { type: "quiz", q: "My cat ___ on the sofa.", options: ["sleep", "sleeps", "sleeping", "slept"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ My cat (it) + sleeps" },
+    { type: "quiz", q: "You ___ a good friend.", options: ["is", "are", "am", "be"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ You + are" },
+    { type: "quiz", q: "The sun ___ in the east.", options: ["rise", "rises", "rising", "rised"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ The sun (it) + rises" },
+    { type: "quiz", q: "My sister ___ to dance.", options: ["love", "loves", "loving", "loved"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ My sister (she) + loves" },
+    { type: "quiz", q: "Birds ___ in the sky.", options: ["fly", "flies", "flying", "flew"], answer: 0, rule: grammarRules.presentSimple, ruleText: "✅ Birds (they) + fly" }
+  ],
+
+  // MODULE 4: Present Continuous
+  mod4: [
+    { type: "quiz", q: "Look! She ___ dancing.", options: ["is", "are", "am", "do"], answer: 0, rule: grammarRules.presentContinuous, ruleText: "✅ She + is + V-ing (Look! = сейчас)" },
+    { type: "quiz", q: "They ___ playing football now.", options: ["is", "are", "am", "does"], answer: 1, rule: grammarRules.presentContinuous, ruleText: "✅ They + are + V-ing (now = сейчас)" },
+    { type: "quiz", q: "I ___ doing my homework.", options: ["is", "are", "am", "do"], answer: 2, rule: grammarRules.presentContinuous, ruleText: "✅ I + am + V-ing" },
+    { type: "quiz", q: "Listen! The baby ___ sleeping.", options: ["are", "is", "am", "do"], answer: 1, rule: grammarRules.presentContinuous, ruleText: "✅ The baby (it) + is + V-ing" },
+    { type: "quiz", q: "We ___ watching a film.", options: ["is", "are", "am", "does"], answer: 1, rule: grammarRules.presentContinuous, ruleText: "✅ We + are + V-ing" },
+    { type: "quiz", q: "He ___ running in the park.", options: ["is", "are", "am", "do"], answer: 0, rule: grammarRules.presentContinuous, ruleText: "✅ He + is + V-ing" },
+    { type: "quiz", q: "The dog ___ eating.", options: ["is", "are", "am", "do"], answer: 0, rule: grammarRules.presentContinuous, ruleText: "✅ The dog (it) + is + V-ing" },
+    { type: "quiz", q: "You ___ reading a book.", options: ["is", "are", "am", "do"], answer: 1, rule: grammarRules.presentContinuous, ruleText: "✅ You + are + V-ing" },
+    { type: "quiz", q: "My mum ___ cooking dinner.", options: ["is", "are", "am", "do"], answer: 0, rule: grammarRules.presentContinuous, ruleText: "✅ My mum (she) + is + V-ing" },
+    { type: "quiz", q: "The children ___ playing outside.", options: ["is", "are", "am", "do"], answer: 1, rule: grammarRules.presentContinuous, ruleText: "✅ The children (they) + are + V-ing" }
+  ],
+
+  // MODULE 5: some / any
+  mod5: [
+    { type: "sort", instruction: "Выбери some или any для каждого предложения", items: ["I have ___ apples", "Do you have ___ milk?", "She doesn't have ___ sugar", "We need ___ eggs"], countable: ["some", "any", "any", "some"], uncountable: [], countableLabel: "some (утверждение +)", uncountableLabel: "any (вопрос ? / отрицание –)", isSomeAny: true, rule: "some — в утверждениях (+), any — в вопросах (?) и отрицаниях (–)" },
+    { type: "sort", instruction: "Раздели слова: Countable или Uncountable?", items: ["apple", "water", "book", "rice", "dog", "music", "egg", "milk"], countable: ["apple", "book", "dog", "egg"], uncountable: ["water", "rice", "music", "milk"], rule: "Countable можно посчитать: one apple, two apples. Uncountable нельзя: water, rice" },
+    { type: "sort", instruction: "Выбери some или any", items: ["There are ___ bananas", "Is there ___ tea?", "I don't have ___ time", "She bought ___ bread"], countable: ["some", "any", "any", "some"], uncountable: [], countableLabel: "some (утверждение +)", uncountableLabel: "any (вопрос ? / отрицание –)", isSomeAny: true, rule: "some — в утверждениях (+), any — в вопросах (?) и отрицаниях (–)" },
+    { type: "sort", instruction: "Раздели слова: Countable или Uncountable?", items: ["orange", "bread", "chair", "juice", "pen", "cheese", "car", "butter"], countable: ["orange", "chair", "pen", "car"], uncountable: ["bread", "juice", "cheese", "butter"], rule: "Countable: orange, chair, pen, car. Uncountable: bread, juice, cheese, butter" },
+    { type: "sort", instruction: "Выбери some или any", items: ["He needs ___ help", "Have you got ___ sisters?", "There aren't ___ mistakes", "Let's make ___ salad"], countable: ["some", "any", "any", "some"], uncountable: [], countableLabel: "some (утверждение +)", uncountableLabel: "any (вопрос ? / отрицание –)", isSomeAny: true, rule: "some — в утверждениях (+), any — в вопросах (?) и отрицаниях (–)" },
+    { type: "sort", instruction: "Раздели слова: Countable или Uncountable?", items: ["tomato", "soup", "flower", "sand", "tree", "oil", "star", "honey"], countable: ["tomato", "flower", "tree", "star"], uncountable: ["soup", "sand", "oil", "honey"], rule: "Countable: tomato, flower, tree, star. Uncountable: soup, sand, oil, honey" },
+    { type: "sort", instruction: "Выбери some или any", items: ["I'd like ___ soup", "Do they have ___ pens?", "There isn't ___ milk", "She has ___ beautiful flowers"], countable: ["some", "any", "any", "some"], uncountable: [], countableLabel: "some (утверждение +)", uncountableLabel: "any (вопрос ? / отрицание –)", isSomeAny: true, rule: "some — в утверждениях (+), any — в вопросах (?) и отрицаниях (–)" },
+    { type: "sort", instruction: "Раздели слова: Countable или Uncountable?", items: ["key", "weather", "phone", "snow", "bird", "money", "glass", "sugar"], countable: ["key", "phone", "bird", "glass"], uncountable: ["weather", "snow", "money", "sugar"], rule: "Countable: key, phone, bird, glass. Uncountable: weather, snow, money, sugar" },
+    { type: "sort", instruction: "Выбери some или any", items: ["We have ___ homework", "Are there ___ cookies?", "I don't want ___ coffee", "Can I have ___ water?"], countable: ["some", "any", "any", "some"], uncountable: [], countableLabel: "some (утверждение +)", uncountableLabel: "any (вопрос ? / отрицание –)", isSomeAny: true, rule: "some — в утверждениях (+), any — в вопросах (?) и отрицаниях (–)" },
+    { type: "sort", instruction: "Раздели слова: Countable или Uncountable?", items: ["cake", "salt", "cup", "chocolate", "bottle", "paper", "coin", "fish"], countable: ["cake", "cup", "bottle", "coin"], uncountable: ["salt", "chocolate", "paper", "fish"], rule: "Countable: cake, cup, bottle, coin. Uncountable: salt, chocolate, paper, fish" }
+  ],
+
+  // MODULE 6: This / That / These / Those
+  mod6: [
+    { type: "quiz", q: "___ is my book. (близко)", options: ["This", "That", "These", "Those"], answer: 0, rule: grammarRules.demonstratives, ruleText: "✅ This — один предмет, близко" },
+    { type: "quiz", q: "___ are my shoes. (близко)", options: ["This", "That", "These", "Those"], answer: 2, rule: grammarRules.demonstratives, ruleText: "✅ These — много предметов, близко" },
+    { type: "quiz", q: "___ is a big tree. (далеко)", options: ["This", "That", "These", "Those"], answer: 1, rule: grammarRules.demonstratives, ruleText: "✅ That — один предмет, далеко" },
+    { type: "quiz", q: "___ are my friends. (далеко)", options: ["This", "That", "These", "Those"], answer: 3, rule: grammarRules.demonstratives, ruleText: "✅ Those — много предметов, далеко" },
+    { type: "quiz", q: "___ is my pencil. (близко)", options: ["This", "That", "These", "Those"], answer: 0, rule: grammarRules.demonstratives, ruleText: "✅ This — один предмет, близко" },
+    { type: "quiz", q: "___ are birds in the sky. (далеко)", options: ["This", "That", "These", "Those"], answer: 3, rule: grammarRules.demonstratives, ruleText: "✅ Those — много предметов, далеко" },
+    { type: "quiz", q: "___ is a nice bag. (близко)", options: ["This", "That", "These", "Those"], answer: 0, rule: grammarRules.demonstratives, ruleText: "✅ This — один предмет, близко" },
+    { type: "quiz", q: "___ are beautiful flowers. (далеко)", options: ["This", "That", "These", "Those"], answer: 3, rule: grammarRules.demonstratives, ruleText: "✅ Those — много предметов, далеко" },
+    { type: "quiz", q: "___ is my teacher. (близко)", options: ["This", "That", "These", "Those"], answer: 0, rule: grammarRules.demonstratives, ruleText: "✅ This — один человек, близко" },
+    { type: "quiz", q: "___ are new cars. (далеко)", options: ["This", "That", "These", "Those"], answer: 3, rule: grammarRules.demonstratives, ruleText: "✅ Those — много предметов, далеко" }
+  ],
+
+  // MODULE 7: like + V-ing
+  mod7: [
+    { type: "build", words: ["She", "likes", "reading", "books", "."], correct: ["She", "likes", "reading", "books", "."], hint: "S + likes + V-ing + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["I", "like", "swimming", "in", "the", "pool", "."], correct: ["I", "like", "swimming", "in", "the", "pool", "."], hint: "S + like + V-ing", rule: grammarRules.likeVing },
+    { type: "build", words: ["They", "don't", "like", "playing", "tennis", "."], correct: ["They", "don't", "like", "playing", "tennis", "."], hint: "S + don't + like + V-ing", rule: grammarRules.likeVing },
+    { type: "build", words: ["He", "likes", "cooking", "dinner", "."], correct: ["He", "likes", "cooking", "dinner", "."], hint: "S + likes + V-ing + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["We", "like", "watching", "films", "."], correct: ["We", "like", "watching", "films", "."], hint: "S + like + V-ing + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["My", "friend", "likes", "drawing", "pictures", "."], correct: ["My", "friend", "likes", "drawing", "pictures", "."], hint: "S + likes + V-ing + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["I", "don't", "like", "eating", "fish", "."], correct: ["I", "don't", "like", "eating", "fish", "."], hint: "S + don't + like + V-ing + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["She", "likes", "dancing", "to", "music", "."], correct: ["She", "likes", "dancing", "to", "music", "."], hint: "S + likes + V-ing + prep + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["They", "like", "playing", "computer", "games", "."], correct: ["They", "like", "playing", "computer", "games", "."], hint: "S + like + V-ing + O", rule: grammarRules.likeVing },
+    { type: "build", words: ["He", "doesn't", "like", "doing", "homework", "."], correct: ["He", "doesn't", "like", "doing", "homework", "."], hint: "S + doesn't + like + V-ing + O", rule: grammarRules.likeVing }
+  ],
+
+  // MODULE 8: Prepositions of place
+  mod8: [
+    { type: "quiz", q: "The cat is ___ the box.", options: ["in", "on", "under", "behind"], answer: 0, rule: grammarRules.prepositions, ruleText: "✅ in — внутри (в коробке)" },
+    { type: "quiz", q: "The book is ___ the table.", options: ["in", "on", "under", "behind"], answer: 1, rule: grammarRules.prepositions, ruleText: "✅ on — на поверхности (на столе)" },
+    { type: "quiz", q: "The dog is ___ the tree.", options: ["in", "on", "under", "behind"], answer: 2, rule: grammarRules.prepositions, ruleText: "✅ under — под деревом" },
+    { type: "quiz", q: "The car is ___ the house.", options: ["in", "on", "under", "behind"], answer: 3, rule: grammarRules.prepositions, ruleText: "✅ behind — позади дома" },
+    { type: "quiz", q: "The ball is ___ the chair.", options: ["in", "on", "under", "next to"], answer: 2, rule: grammarRules.prepositions, ruleText: "✅ under — под стулом" },
+    { type: "quiz", q: "The lamp is ___ the sofa.", options: ["in", "on", "under", "next to"], answer: 3, rule: grammarRules.prepositions, ruleText: "✅ next to — рядом с диваном" },
+    { type: "quiz", q: "The fish is ___ the water.", options: ["in", "on", "under", "behind"], answer: 0, rule: grammarRules.prepositions, ruleText: "✅ in — в воде" },
+    { type: "quiz", q: "The picture is ___ the wall.", options: ["in", "on", "under", "behind"], answer: 1, rule: grammarRules.prepositions, ruleText: "✅ on — на стене" },
+    { type: "quiz", q: "The keys are ___ the bag.", options: ["in", "on", "under", "behind"], answer: 0, rule: grammarRules.prepositions, ruleText: "✅ in — в сумке" },
+    { type: "quiz", q: "The bicycle is ___ the door.", options: ["in", "on", "under", "next to"], answer: 3, rule: grammarRules.prepositions, ruleText: "✅ next to — рядом с дверью" }
+  ],
+
+  // MODULE 9: Revision (mix of all topics)
+  mod9: [
+    { type: "quiz", q: "She ___ got a new dress.", options: ["have", "has", "is", "are"], answer: 1, rule: grammarRules.haveGot, ruleText: "✅ She + has got" },
+    { type: "quiz", q: "___ three dogs in the park.", options: ["There is", "There are"], answer: 1, rule: grammarRules.thereIsAre, ruleText: "✅ There are — три собаки" },
+    { type: "can", q: "A monkey ___ climb trees.", emoji: "🐒", options: ["can", "can't"], answer: 0, rule: grammarRules.canCant, ruleText: "✅ Обезьяны умеют лазить по деревьям!" },
+    { type: "quiz", q: "He ___ to school every day.", options: ["go", "goes", "going", "gone"], answer: 1, rule: grammarRules.presentSimple, ruleText: "✅ He + goes" },
+    { type: "quiz", q: "Look! She ___ singing.", options: ["is", "are", "am", "do"], answer: 0, rule: grammarRules.presentContinuous, ruleText: "✅ She + is + V-ing (Look! = сейчас)" },
+    { type: "sort", instruction: "Выбери some или any", items: ["I need ___ help", "Do you have ___ brothers?", "She doesn't have ___ toys", "We have ___ nice friends"], countable: ["some", "any", "any", "some"], uncountable: [], countableLabel: "some (+)", uncountableLabel: "any (?/–)", isSomeAny: true, rule: "some — в утверждениях (+), any — в вопросах (?) и отрицаниях (–)" },
+    { type: "quiz", q: "___ is my new bag. (близко)", options: ["This", "That", "These", "Those"], answer: 0, rule: grammarRules.demonstratives, ruleText: "✅ This — один предмет, близко" },
+    { type: "build", words: ["I", "like", "playing", "football", "."], correct: ["I", "like", "playing", "football", "."], hint: "S + like + V-ing + O", rule: grammarRules.likeVing },
+    { type: "quiz", q: "The pen is ___ the book.", options: ["in", "on", "under", "behind"], answer: 1, rule: grammarRules.prepositions, ruleText: "✅ on — на книге" },
+    { type: "quiz", q: "The ball is ___ the table.", options: ["in", "on", "under", "behind"], answer: 2, rule: grammarRules.prepositions, ruleText: "✅ under — под столом" }
+  ]
+};
+
+// ============================================
+// GAME STATE
+// ============================================
+
+let gameState = {
+  currentScreen: 'start',
+  completedModules: [],
+  currentModule: null,
+  currentQuestion: 0,
+  score: 0,
+  totalScore: 0,
+  moduleScores: {}
+};
+
+// ============================================
+// UTILITY FUNCTIONS
+// ============================================
+
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  gameState.currentScreen = screenId;
+  window.scrollTo(0, 0);
+}
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateProgressBar() {
+  const pct = (gameState.completedModules.length / modules.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${gameState.completedModules.length} / ${modules.length} модулей пройдено`;
+}
+
+// ============================================
+// FLOATING DECORATIONS
+// ============================================
+
+function createFloatingDecorations() {
+  const container = document.getElementById('floatingDecorations');
+  const emojis = ['🐾', '⭐', '🏠', '', '', '', '', '💫', '', ''];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'float-item';
+    el.textContent = emojis[i % emojis.length];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDelay = (Math.random() * 22) + 's';
+    el.style.animationDuration = (18 + Math.random() * 14) + 's';
+    el.style.fontSize = (1.2 + Math.random() * 1.5) + 'rem';
+    container.appendChild(el);
+  }
+}
+
+// ============================================
+// CONFETTI
+// ============================================
+
+function launchConfetti(count) {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#dc2626', '#eab308', '#22c55e', '#2563eb', '#8b5cf6', '#f97316', '#facc15'];
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = (Math.random() * 1.5) + 's';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { while (container.firstChild) container.removeChild(container.firstChild); }, 4000);
+}
+
+function launchMiniConfetti() { launchConfetti(25); }
+
+// ============================================
+// RUBBLE PHRASES
+// ============================================
+
+const rubblePhrases = {
+  welcome: [
+    { en: "Rubble on the double! 🐾", ru: "Щенки на помощь!" },
+    { en: "Ready for adventure? 🦴", ru: "Готов к приключениям?" },
+    { en: "Let's dig into grammar! 🔧", ru: "Давай копать грамматику!" },
+    { en: "Paw-some time to learn! ⭐", ru: "Отличное время учиться!" }
+  ],
+  correct: [
+    { en: "Paw-some! 🐾", ru: "Отлично!" },
+    { en: "Rubble approves! 🦴", ru: "Раббл одобряет!" },
+    { en: "You're a hero! ⭐", ru: "Ты герой!" },
+    { en: "That's amazing! 🎉", ru: "Это потрясающе!" },
+    { en: "Great rescue! 🐕", ru: "Отличная спасательная операция!" },
+    { en: "You're the best pup! 💛", ru: "Ты лучший щенок!" }
+  ],
+  wrong: [
+    { en: "Not quite... 🤔", ru: "Не совсем..." },
+    { en: "Try again, buddy! 💪", ru: "Попробуй ещё!" },
+    { en: "Almost! Keep digging! 🦴", ru: "Почти! Продолжай копать!" },
+    { en: "The mission continues... 🔧", ru: "Миссия продолжается..." },
+    { en: "Don't give up! ⭐", ru: "Не сдавайся!" }
+  ],
+  hint: [
+    { en: "Check the clues! 🔍", ru: "Проверь подсказки!" },
+    { en: "Think like Ryder! 🧠", ru: "Думай как Райдер!" },
+    { en: "Remember the rule! 📚", ru: "Запомни правило!" },
+    { en: "You can do it! 🐾", ru: "Ты справишься!" }
+  ]
+};
+
+function getRandomPhrase(category) {
+  const phrases = rubblePhrases[category];
+  return phrases[Math.floor(Math.random() * phrases.length)];
+}
+
+// ============================================
+// START GAME
+// ============================================
+
+function startGame() {
+  getAudioContext();
+  gameState.completedModules = [];
+  gameState.totalScore = 0;
+  gameState.moduleScores = {};
+  renderModuleMap();
+  showScreen('mapScreen');
+}
+
+// ============================================
+// MODULE MAP
+// ============================================
+
+function renderModuleMap() {
+  const grid = document.getElementById('modulesGrid');
+  grid.innerHTML = '';
+
+  modules.forEach((mod, idx) => {
+    const card = document.createElement('div');
+    card.className = 'module-card';
+
+    if (gameState.completedModules.includes(mod.id)) {
+      card.classList.add('completed');
+    } else if (idx === 0 || gameState.completedModules.includes(modules[idx - 1].id)) {
+      card.classList.add('current');
+    } else {
+      card.classList.add('locked');
+    }
+
+    const badge = gameState.completedModules.includes(mod.id) ? '✅' : '';
+
+    card.innerHTML = `
+      <span class="module-badge">${badge}</span>
+      <div class="module-icon">${mod.icon}</div>
+      <div class="module-name">${mod.name}<br><small>${mod.subtitle}</small></div>
+      <div class="module-topic" style="color:${mod.color}">${mod.topic}</div>
+    `;
+
+    if (!card.classList.contains('locked')) {
+      card.onclick = () => startModule(mod.id);
+    }
+
+    grid.appendChild(card);
+  });
+
+  updateProgressBar();
+}
+
+// ============================================
+// START MODULE
+// ============================================
+
+function startModule(moduleId) {
+  gameState.currentModule = moduleId;
+  gameState.currentQuestion = 0;
+  gameState.score = 0;
+  gameState.moduleScores[moduleId] = 0;
+  renderQuestion();
+  showScreen('gameScreen');
+  document.getElementById('gameScore').textContent = '0';
+}
+
+// ============================================
+// RENDER QUESTION
+// ============================================
+
+function renderQuestion() {
+  const mod = modules[gameState.currentModule];
+  const qList = questionsDB['mod' + gameState.currentModule];
+  const qIdx = gameState.currentQuestion;
+
+  if (qIdx >= qList.length) { finishModule(); return; }
+
+  const q = qList[qIdx];
+  document.getElementById('gameProgress').textContent = `${qIdx + 1}/${qList.length}`;
+
+  const gameArea = document.getElementById('gameArea');
+  const phrase = getRandomPhrase(qIdx === 0 ? 'welcome' : 'hint');
+
+  let html = `
+    <div class="module-game-header">
+      <h3>${mod.icon} ${mod.name} — ${mod.subtitle}</h3>
+      <div class="topic-label" style="color:${mod.color}">${mod.topic}</div>
+    </div>
+    <div class="mascot-area">
+      <img src="${IMG.rubble}" alt="Rubble" class="mascot-img">
+      <div class="speech-bubble">
+        <div class="speech-text">${phrase.en}</div>
+        <div class="speech-translation">${phrase.ru}</div>
+      </div>
+    </div>
+  `;
+
+  if (q.type === 'quiz') html += renderQuizQuestion(q, mod);
+  else if (q.type === 'fix') html += renderFixQuestion(q, mod);
+  else if (q.type === 'sort') html += renderSortQuestion(q, mod);
+  else if (q.type === 'build') html += renderBuildQuestion(q, mod);
+  else if (q.type === 'can') html += renderCanQuestion(q, mod);
+  else if (q.type === 'there') html += renderThereQuestion(q, mod);
+
+  gameArea.innerHTML = html;
+}
+
+// ============================================
+// QUIZ QUESTION
+// ============================================
+
+function renderQuizQuestion(q, mod) {
+  const typeClass = 'type-quiz';
+  const parts = q.q.split('___');
+  const questionHtml = parts.join('<span class="blank">______</span>');
+
+  return `
+    <div class="question-card">
+      <div class="question-card-body">
+        <span class="question-type ${typeClass}">Grammar Quiz — ${mod.topic}</span>
+        <div class="question-text">${questionHtml}</div>
+        <div class="options-grid" id="optionsGrid">
+          ${q.options.map((opt, i) => `<button class="option-btn" onclick="checkQuizAnswer(${i}, ${q.answer})">${opt}</button>`).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </div>
+  `;
+}
+
+function checkQuizAnswer(selected, correct) {
+  const buttons = document.querySelectorAll('#optionsGrid .option-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === correct) btn.classList.add('correct');
+    if (i === selected && i !== correct) btn.classList.add('wrong');
+  });
+  showFeedback(selected === correct, questionsDB['mod' + gameState.currentModule][gameState.currentQuestion].ruleText);
+}
+
+// ============================================
+// FIX QUESTION
+// ============================================
+
+function renderFixQuestion(q, mod) {
+  const typeClass = 'type-fix';
+  const errorHighlighted = q.errorWord ?
+    q.q.replace(q.errorWord, `<span style="background:#ffe6ea;color:#ef476f;padding:2px 8px;border-radius:6px;font-weight:800;text-decoration:underline;">${q.errorWord}</span>`) : q.q;
+
+  return `
+    <div class="question-card">
+      <div class="question-card-body">
+        <span class="question-type ${typeClass}">Fix the Sentence — Найди и исправь ошибку</span>
+        <div class="question-text" style="font-size:1.2rem;">${errorHighlighted}</div>
+        ${q.errorWord ? '<p class="question-hint">Подсвечено слово с ошибкой. Выбери правильное исправление:</p>' : ''}
+        <div class="options-grid" id="optionsGrid">
+          ${q.options.map((opt, i) => `<button class="option-btn" onclick="checkFixAnswer(${i}, ${q.answer})">${opt}</button>`).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </div>
+  `;
+}
+
+function checkFixAnswer(selected, correct) {
+  const buttons = document.querySelectorAll('#optionsGrid .option-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === correct) btn.classList.add('correct');
+    if (i === selected && i !== correct) btn.classList.add('wrong');
+  });
+  showFeedback(selected === correct, questionsDB['mod' + gameState.currentModule][gameState.currentQuestion].ruleText);
+}
+
+// ============================================
+// SORT QUESTION
+// ============================================
+
+let sortState = { placedCount: 0, totalItems: 0 };
+let sortPlacements = {};
+let draggedItemText = '';
+
+function renderSortQuestion(q, mod) {
+  const typeClass = 'type-sort';
+  const shuffledItems = shuffleArray(q.items);
+  sortState = { placedCount: 0, totalItems: q.items.length };
+  sortPlacements = {};
+  const cat1Label = q.countableLabel || 'Category A 📦';
+  const cat2Label = q.uncountableLabel || 'Category B 💧';
+
+  return `
+    <div class="question-card">
+      <div class="question-card-body">
+        <span class="question-type ${typeClass}">Sort It Out — ${mod.topic}</span>
+        <p class="question-hint">${q.instruction}</p>
+        <div class="sort-area">
+          <div class="sort-categories">
+            <div class="sort-category" id="cat0" ondragover="handleDragOver(event)" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 0)">
+              <div class="sort-category-label">${cat1Label}</div>
+              <div class="placed-items" id="placed0"></div>
+            </div>
+            <div class="sort-category" id="cat1" ondragover="handleDragOver(event)" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 1)">
+              <div class="sort-category-label">${cat2Label}</div>
+              <div class="placed-items" id="placed1"></div>
+            </div>
+          </div>
+          <div class="sort-items-pool" id="sortPool">
+            ${shuffledItems.map((item) => `<div class="sort-item" draggable="true" ondragstart="handleDragStart(event, '${item.replace(/'/g, "\\'")}')" data-item="${item}">${item}</div>`).join('')}
+          </div>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <button class="check-btn" id="sortCheckBtn" onclick="checkSortAnswer()" style="display:none;">✅ Проверить</button>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </div>
+  `;
+}
+
+function handleDragStart(e, item) { draggedItemText = item; e.dataTransfer.setData('text/plain', item); }
+function handleDragOver(e) { e.preventDefault(); }
+function handleDragEnter(e) { e.currentTarget.classList.add('drag-over'); }
+function handleDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+
+function handleDrop(e, catIdx) {
+  e.preventDefault(); e.currentTarget.classList.remove('drag-over');
+  placeItemInCategory(draggedItemText, catIdx);
+}
+
+function placeItemInCategory(itemText, catIdx) {
+  if (catIdx < 0 || catIdx > 1) return;
+  sortPlacements[itemText] = catIdx;
+  sortState.placedCount = Object.keys(sortPlacements).length;
+  renderSortState();
+}
+
+function renderSortState() {
+  document.querySelectorAll('#sortPool .sort-item').forEach(el => {
+    const item = el.getAttribute('data-item');
+    el.classList.toggle('placed', sortPlacements[item] !== undefined);
+  });
+  for (let cat = 0; cat < 2; cat++) {
+    const placedDiv = document.getElementById('placed' + cat);
+    placedDiv.innerHTML = '';
+    Object.entries(sortPlacements).forEach(([item, cIdx]) => {
+      if (cIdx === cat) {
+        const tag = document.createElement('span');
+        tag.className = 'placed-tag';
+        tag.textContent = item;
+        tag.title = 'Нажми чтобы убрать';
+        tag.style.cursor = 'pointer';
+        tag.onclick = function() {
+          delete sortPlacements[item];
+          sortState.placedCount = Object.keys(sortPlacements).length;
+          renderSortState();
+        };
+        placedDiv.appendChild(tag);
+      }
+    });
+  }
+  const checkBtn = document.getElementById('sortCheckBtn');
+  if (checkBtn) checkBtn.style.display = sortState.placedCount === sortState.totalItems ? 'inline-block' : 'none';
+}
+
+function checkSortAnswer() {
+  const q = questionsDB['mod' + gameState.currentModule][gameState.currentQuestion];
+  let allCorrect = true;
+  q.items.forEach((item) => {
+    const correctCat = q.countable.includes(item) ? 0 : 1;
+    if (sortPlacements[item] !== correctCat) allCorrect = false;
+  });
+  showFeedback(allCorrect, q.rule);
+}
+
+// ============================================
+// BUILD SENTENCE
+// ============================================
+
+let buildState = { selectedWords: [], wordBankWords: [] };
+
+function renderBuildQuestion(q, mod) {
+  const typeClass = 'type-build';
+  const shuffledWords = shuffleArray(q.words);
+  buildState = { selectedWords: [], wordBankWords: shuffledWords };
+
+  return `
+    <div class="question-card">
+      <div class="question-card-body">
+        <span class="question-type ${typeClass}">Build the Sentence — ${mod.topic}</span>
+        <div class="sentence-structure-hint">
+          Схема: ${q.hint.split(' + ').map(t => `<span class="structure-tag">${t}</span>`).join(' + ')}
+        </div>
+        <div class="build-area build-sentence" id="buildSentence">
+          <span class="build-area-label">Нажимай на слова, чтобы составить предложение</span>
+        </div>
+        <div class="word-bank" id="wordBank">
+          ${shuffledWords.map((word, i) => `<div class="word-chip" onclick="addWordToSentence(this, ${i})">${word}</div>`).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <button class="check-btn" id="buildCheckBtn" onclick="checkBuildAnswer()" style="display:none;">✅ Проверить</button>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </div>
+  `;
+}
+
+function addWordToSentence(el, idx) {
+  buildState.selectedWords.push(buildState.wordBankWords[idx]);
+  el.classList.add('used');
+  el.dataset.idx = idx;
+  renderBuildSentence();
+}
+
+function removeWordFromSentence(idx) {
+  const word = buildState.selectedWords[idx];
+  buildState.selectedWords.splice(idx, 1);
+  document.querySelectorAll('#wordBank .word-chip').forEach(chip => {
+    if (chip.textContent === word && chip.classList.contains('used')) {
+      chip.classList.remove('used');
+      return;
+    }
+  });
+  renderBuildSentence();
+}
+
+function renderBuildSentence() {
+  const area = document.getElementById('buildSentence');
+  if (buildState.selectedWords.length === 0) {
+    area.innerHTML = '<span class="build-area-label">Нажимай на слова, чтобы составить предложение</span>';
+  } else {
+    area.innerHTML = buildState.selectedWords.map((word, i) =>
+      `<span class="word-chip" onclick="removeWordFromSentence(${i})" style="cursor:pointer;">${word}</span>`
+    ).join('');
+  }
+  const checkBtn = document.getElementById('buildCheckBtn');
+  if (checkBtn) {
+    const q = questionsDB['mod' + gameState.currentModule][gameState.currentQuestion];
+    checkBtn.style.display = buildState.selectedWords.length === q.words.length ? 'inline-block' : 'none';
+  }
+}
+
+function checkBuildAnswer() {
+  const q = questionsDB['mod' + gameState.currentModule][gameState.currentQuestion];
+  const isCorrect = buildState.selectedWords.join(' ') === q.correct.join(' ');
+  showFeedback(isCorrect, q.rule.rule + '\n ' + q.rule.examples.join(', '));
+}
+
+// ============================================
+// CAN / CAN'T QUESTION
+// ============================================
+
+function renderCanQuestion(q, mod) {
+  const typeClass = 'type-can';
+  return `
+    <div class="question-card">
+      <div class="question-card-body">
+        <span class="question-type ${typeClass}">Can or Can't? — ${mod.topic}</span>
+        <div class="can-image">${q.emoji}</div>
+        <div class="question-text">${q.q}</div>
+        <div class="options-grid" id="optionsGrid" style="max-width:300px;margin:0 auto;">
+          ${q.options.map((opt, i) => `<button class="option-btn" onclick="checkCanAnswer(${i}, ${q.answer})" style="font-size:1.3rem;">${opt}</button>`).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </div>
+  `;
+}
+
+function checkCanAnswer(selected, correct) {
+  const buttons = document.querySelectorAll('#optionsGrid .option-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === correct) btn.classList.add('correct');
+    if (i === selected && i !== correct) btn.classList.add('wrong');
+  });
+  showFeedback(selected === correct, questionsDB['mod' + gameState.currentModule][gameState.currentQuestion].ruleText);
+}
+
+// ============================================
+// THERE IS / ARE QUESTION
+// ============================================
+
+function renderThereQuestion(q, mod) {
+  const typeClass = 'type-there';
+  return `
+    <div class="question-card">
+      <div class="question-card-body">
+        <span class="question-type ${typeClass}">There Is / Are — ${mod.topic}</span>
+        <div class="can-image">${q.visual}</div>
+        <div class="question-text">${q.q}</div>
+        <div class="options-grid" id="optionsGrid" style="max-width:300px;margin:0 auto;">
+          ${q.options.map((opt, i) => `<button class="option-btn" onclick="checkThereAnswer(${i}, ${q.answer})" style="font-size:1.1rem;">${opt}</button>`).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+      </div>
+    </div>
+  `;
+}
+
+function checkThereAnswer(selected, correct) {
+  const buttons = document.querySelectorAll('#optionsGrid .option-btn');
+  buttons.forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === correct) btn.classList.add('correct');
+    if (i === selected && i !== correct) btn.classList.add('wrong');
+  });
+  showFeedback(selected === correct, questionsDB['mod' + gameState.currentModule][gameState.currentQuestion].ruleText);
+}
+
+// ============================================
+// FEEDBACK WITH SOUND & CONFETTI
+// ============================================
+
+function showFeedback(isCorrect, ruleText) {
+  const feedbackEl = document.getElementById('feedback');
+  const nextBtn = document.getElementById('nextBtn');
+  const phrase = getRandomPhrase(isCorrect ? 'correct' : 'wrong');
+
+  if (isCorrect) {
+    gameState.score++;
+    gameState.totalScore++;
+    gameState.moduleScores[gameState.currentModule] = (gameState.moduleScores[gameState.currentModule] || 0) + 1;
+    document.getElementById('gameScore').textContent = gameState.score;
+    playCorrectSound();
+    launchMiniConfetti();
+  } else {
+    playWrongSound();
+  }
+
+  const ruleHtml = ruleText ? `<div class="rule-card">💡 ${ruleText}</div>` : '';
+
+  feedbackEl.className = `feedback show ${isCorrect ? 'success' : 'error'}`;
+  feedbackEl.innerHTML = `
+    ${isCorrect ? '✅' : '❌'} ${phrase.en}<br>
+    <span style="font-size:0.85rem;font-weight:600;">${phrase.ru}</span>
+    ${ruleHtml}
+  `;
+
+  if (nextBtn) nextBtn.classList.add('show');
+
+  const speechText = document.querySelector('.speech-text');
+  const speechTrans = document.querySelector('.speech-translation');
+  if (speechText) speechText.textContent = phrase.en;
+  if (speechTrans) speechTrans.textContent = phrase.ru;
+}
+
+// ============================================
+// NEXT QUESTION
+// ============================================
+
+function nextQuestion() {
+  gameState.currentQuestion++;
+  sortState = { placedCount: 0, totalItems: 0 };
+  sortPlacements = {};
+  buildState = { selectedWords: [], wordBankWords: [] };
+  renderQuestion();
+}
+
+// ============================================
+// FINISH MODULE
+// ============================================
+
+function finishModule() {
+  const mod = modules[gameState.currentModule];
+  const qList = questionsDB['mod' + gameState.currentModule];
+  const maxScore = qList.length;
+  const modScore = gameState.moduleScores[gameState.currentModule] || 0;
+  const pct = Math.round((modScore / maxScore) * 100);
+
+  if (!gameState.completedModules.includes(mod.id)) {
+    gameState.completedModules.push(mod.id);
+  }
+
+  if (gameState.completedModules.length === modules.length) {
+    showFinalScreen();
+  } else {
+    showScreen('gameScreen');
+    const gameArea = document.getElementById('gameArea');
+    const stars = pct >= 80 ? '⭐⭐⭐' : pct >= 50 ? '⭐⭐' : '⭐';
+
+    gameArea.innerHTML = `
+      <div class="question-card">
+        <div class="question-card-body" style="text-align:center;">
+          <div style="font-size:2.5rem;margin-bottom:10px;">${mod.icon}</div>
+          <h2 style="color:var(--primary);font-size:1.3rem;margin-bottom:5px;">${mod.name} — ${mod.subtitle}</h2>
+          <p style="color:var(--text-light);margin-bottom:10px;font-size:0.92rem;">${mod.topic}</p>
+          <div style="font-size:2.2rem;font-weight:800;color:var(--primary);margin:10px 0;">${pct}%</div>
+          <div style="font-size:1.8rem;margin:8px 0;">${stars}</div>
+          <p style="font-weight:700;color:var(--text);">${modScore} из ${maxScore} правильных ответов</p>
+          <div class="mascot-area" style="margin-top:16px;justify-content:center;">
+            <img src="${IMG.rubble}" alt="Rubble" class="result-mascot">
+            <div class="speech-bubble">
+              <div class="speech-text">${pct >= 80 ? 'Paw-some! 🐾' : pct >= 50 ? 'Good effort! 👍' : 'Keep digging! 🦴'}</div>
+              <div class="speech-translation">${pct >= 80 ? 'Отлично!' : pct >= 50 ? 'Хорошая попытка!' : 'Продолжай копать!'}</div>
+            </div>
+          </div>
+          <button class="next-btn show" onclick="goToMap()" style="margin-top:16px;">🗺️ К карте приключений</button>
+        </div>
+      </div>
+    `;
+
+    if (pct >= 80) { launchConfetti(80); playFanfareSound(); }
+  }
+}
+
+// ============================================
+// FINAL SCREEN
+// ============================================
+
+function showFinalScreen() {
+  const totalPossible = modules.reduce((sum, mod) => sum + questionsDB['mod' + mod.id].length, 0);
+  const pct = Math.round((gameState.totalScore / totalPossible) * 100);
+  const stars = pct >= 90 ? '⭐⭐⭐⭐⭐' : pct >= 70 ? '⭐⭐⭐⭐' : pct >= 50 ? '⭐⭐⭐' : pct >= 30 ? '⭐⭐' : '⭐';
+
+  const messages = {
+    excellent: { en: "You're a PAW Patrol Grammar Hero! 🐾", ru: "Ты — герой грамматики PAW Patrol!" },
+    great: { en: "Great rescue mission! 💛", ru: "Отличная спасательная операция!" },
+    good: { en: "Good progress! Keep exploring! ⭐", ru: "Хороший прогресс! Продолжай!" },
+    ok: { en: "Keep trying! The pups believe in you! ", ru: "Продолжай! Щенки верят в тебя!" }
+  };
+
+  let msg;
+  if (pct >= 90) msg = messages.excellent;
+  else if (pct >= 70) msg = messages.great;
+  else if (pct >= 50) msg = messages.good;
+  else msg = messages.ok;
+
+  document.getElementById('finalScore').textContent = pct + '%';
+  document.getElementById('finalStars').innerHTML = stars.split('').map((s, i) =>
+    `<span class="star-earned" style="animation-delay:${i * 0.15}s">${s}</span>`
+  ).join('');
+  document.getElementById('finalMessage').innerHTML = `${msg.en}<br><span style="font-size:0.9rem;color:var(--text-light);">${msg.ru}</span>`;
+
+  showScreen('finalScreen');
+  launchConfetti(80);
+  playFanfareSound();
+}
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+function goToMap() {
+  renderModuleMap();
+  showScreen('mapScreen');
+}
+
+function playAgain() {
+  gameState.completedModules = [];
+  gameState.totalScore = 0;
+  gameState.moduleScores = {};
+  renderModuleMap();
+  showScreen('mapScreen');
+}
+
+// ============================================
+// INIT
+// ============================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  createFloatingDecorations();
+});
+</script>
+</body>
+</html>
+
